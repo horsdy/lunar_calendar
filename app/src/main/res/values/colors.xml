@@ -11,4 +11,13 @@
     <color name="calendar_today_text">#1976D2</color>
     <color name="calendar_lunar_text">#666666</color>
     <color name="calendar_grid_line">#EEEEEE</color>
+
+    <!-- Almanac (宜/忌) Colors -->
+    <color name="almanac_yi_label">#5CB85C</color>
+    <color name="almanac_yi_content">#66BB6A</color>
+    <color name="almanac_yi_badge_bg">#EDF7ED</color>
+    <color name="almanac_ji_label">#B71C1C</color>
+    <color name="almanac_ji_content">#757575</color>
+    <color name="almanac_ji_badge_bg">#FDECEC</color>
+    <color name="almanac_divider">#E6E9EC</color>
 </resources>

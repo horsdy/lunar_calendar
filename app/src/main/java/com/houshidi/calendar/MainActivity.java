@@ -17,6 +17,8 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager2.widget.ViewPager2;
 
+import com.houshidi.calendar.domain.lunar.ChineseAlmanacHelper;
+import com.houshidi.calendar.feature.icon.DynamicLauncherIconManager;
 import com.houshidi.calendar.feature.main.CalendarDayModel;
 import com.houshidi.calendar.feature.main.CalendarPagerAdapter;
 import com.houshidi.calendar.feature.main.CalendarViewModel;
@@ -90,6 +92,14 @@ public class MainActivity extends AppCompatActivity {
             viewModel.loadStartFromMondayFromPrefs();
         }
         refreshCalendarWidget();
+        DynamicLauncherIconManager.scheduleMidnightUpdate(this);
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        // 在应用退到后台时同步动态桌面图标，避免前台切换导致界面闪烁或重建
+        DynamicLauncherIconManager.syncIconForToday(this);
     }
 
     /** 主界面可见时刷新小组件，保证在系统里修改日期后公历与农历能同步（广播可能被系统限制） */
@@ -164,13 +174,22 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         layoutDetail.setVisibility(View.VISIBLE);
+        layoutDetail.scrollTo(0, 0);
 
         TextView tvGregorian = findViewById(R.id.tv_detail_gregorian);
+        TextView tvGanZhiZodiac = findViewById(R.id.tv_detail_ganzhi_zodiac);
         TextView tvLunar = findViewById(R.id.tv_detail_lunar);
         TextView tvDelta = findViewById(R.id.tv_detail_delta);
+        TextView tvYiContent = findViewById(R.id.tv_detail_yi_content);
+        TextView tvJiContent = findViewById(R.id.tv_detail_ji_content);
 
         tvGregorian.setText(detailDateFormat.format(new Date(day.timeMillis)));
         tvLunar.setText("农历 " + viewModel.formatLunarMonthDay(day.timeMillis));
+
+        ChineseAlmanacHelper.AlmanacInfo almanac = viewModel.getAlmanacInfo(day.timeMillis);
+        tvGanZhiZodiac.setText(almanac.getGanZhiZodiacText());
+        tvYiContent.setText(almanac.getYiText());
+        tvJiContent.setText(almanac.getJiText());
 
         long diffMillis = day.timeMillis - getTodayStartMillis();
         long diffDays = Math.round(diffMillis / (1000.0 * 60 * 60 * 24));

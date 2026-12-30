@@ -7,6 +7,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.houshidi.calendar.R;
+import com.houshidi.calendar.domain.lunar.ChineseAlmanacHelper;
 import com.houshidi.calendar.domain.lunar.LunarCalendarHelper;
 import com.houshidi.calendar.feature.settings.SettingsActivity;
 
@@ -92,6 +93,11 @@ public class CalendarViewModel extends AndroidViewModel {
         String monthPart = (lunar.isLeap ? getApplication().getString(R.string.lunar_leap_prefix) : "") + monthName;
         String dayPart = formatLunarDayPart(lunar.day);
         return monthPart + dayPart;
+    }
+
+    /** 获取选中日期的干支纪年、生肖与农历宜忌信息 */
+    public ChineseAlmanacHelper.AlmanacInfo getAlmanacInfo(long timeMillis) {
+        return ChineseAlmanacHelper.fromTimeMillis(timeMillis);
     }
 
     private String formatLunarDayPart(int day) {

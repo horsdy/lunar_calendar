@@ -11,6 +11,7 @@ import android.widget.RemoteViews;
 import com.houshidi.calendar.MainActivity;
 import com.houshidi.calendar.R;
 import com.houshidi.calendar.domain.lunar.LunarCalendarHelper;
+import com.houshidi.calendar.feature.icon.DynamicLauncherIconManager;
 
 import java.util.Calendar;
 
@@ -28,6 +29,8 @@ public class CalendarWidgetProvider extends AppWidgetProvider {
         if (Intent.ACTION_DATE_CHANGED.equals(action)
                 || "android.intent.action.TIME_SET".equals(action)
                 || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
+            DynamicLauncherIconManager.syncIconForToday(context);
+            DynamicLauncherIconManager.scheduleMidnightUpdate(context);
             for (int id : appWidgetIds) {
                 updateAppWidget(context, appWidgetManager, id);
             }
@@ -36,6 +39,8 @@ public class CalendarWidgetProvider extends AppWidgetProvider {
 
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
+        DynamicLauncherIconManager.syncIconForToday(context);
+        DynamicLauncherIconManager.scheduleMidnightUpdate(context);
         for (int appWidgetId : appWidgetIds) {
             updateAppWidget(context, appWidgetManager, appWidgetId);
         }

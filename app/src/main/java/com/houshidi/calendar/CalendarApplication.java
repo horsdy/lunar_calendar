@@ -9,10 +9,11 @@ import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Build;
 
+import com.houshidi.calendar.feature.icon.DynamicLauncherIconManager;
 import com.houshidi.calendar.feature.widget.CalendarWidgetProvider;
 
 /**
- * 在进程内运行时注册系统日期/时间广播，确保在系统设置中修改日期时小组件能立即刷新（Android 15 根本方案）。
+ * 在进程内运行时注册系统日期/时间广播，确保在系统设置中修改日期时小组件与动态桌面图标能立即刷新（Android 15 根本方案）。
  */
 public class CalendarApplication extends Application {
 
@@ -22,6 +23,7 @@ public class CalendarApplication extends Application {
     public void onCreate() {
         super.onCreate();
         registerDateChangeReceiver();
+        DynamicLauncherIconManager.scheduleMidnightUpdate(this);
     }
 
     private void registerDateChangeReceiver() {
@@ -33,6 +35,9 @@ public class CalendarApplication extends Application {
         dateChangeReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
+                DynamicLauncherIconManager.syncIconForToday(context);
+                DynamicLauncherIconManager.scheduleMidnightUpdate(context);
+
                 AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);
                 int[] ids = appWidgetManager.getAppWidgetIds(
                         new ComponentName(context, CalendarWidgetProvider.class));

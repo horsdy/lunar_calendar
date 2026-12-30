@@ -41,4 +41,8 @@
     <string name="option_sunday">周日</string>
     <string name="settings_author_value">蓝天</string>
     <string name="settings_contact_value">houshidi@sina.com</string>
+
+    <!-- Almanac -->
+    <string name="almanac_yi">宜</string>
+    <string name="almanac_ji">忌</string>
 </resources>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- 日历顶部与双挂环（蓝色渐变） -->
+    <path android:pathData="M34,26 H74 A10,10 0 0,1 84,36 V42 H24 V36 A10,10 0 0,1 34,26 Z M36.5,26 V24 A2.5,2.5 0 0,1 41.5,24 V26 Z M66.5,26 V24 A2.5,2.5 0 0,1 71.5,24 V26 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="82"
+                android:startY="22"
+                android:endX="26"
+                android:endY="84"
+                android:type="linear">
+                <item android:color="#22B8FF" android:offset="0.0" />
+                <item android:color="#2B7BFF" android:offset="0.52" />
+                <item android:color="#4645F6" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 双挂环白色凹槽 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36.5,26 H41.5 V31 A2.5,2.5 0 0,1 36.5,31 Z M66.5,26 H71.5 V31 A2.5,2.5 0 0,1 66.5,31 Z" />
+
+    <!-- 日历下半主体（蓝色渐变） -->
+    <path android:pathData="M24,46 H84 V74 A10,10 0 0,1 74,84 H34 A10,10 0 0,1 24,74 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="82"
+                android:startY="22"
+                android:endX="26"
+                android:endY="84"
+                android:type="linear">
+                <item android:color="#22B8FF" android:offset="0.0" />
+                <item android:color="#2B7BFF" android:offset="0.52" />
+                <item android:color="#4645F6" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 公历日期数字：19 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M44.11,74.24L44.11,59.99Q40.13,63.04 38.76,63.04Q38.10,63.04 37.59,62.52Q37.08,61.99 37.08,61.30Q37.08,60.50 37.58,60.13Q38.08,59.75 39.35,59.16Q41.25,58.26 42.38,57.28Q43.52,56.29 44.40,55.07Q45.27,53.85 45.54,53.56Q45.81,53.28 46.54,53.28Q47.37,53.28 47.87,53.92Q48.38,54.57 48.38,55.69L48.38,73.63Q48.38,76.78 46.23,76.78Q45.27,76.78 44.69,76.14Q44.11,75.50 44.11,74.24Z M66.56,66.10Q65.53,67.32 64.25,67.94Q62.98,68.56 61.43,68.56Q59.95,68.56 58.68,67.98Q57.40,67.41 56.47,66.39Q55.54,65.36 55.03,63.99Q54.53,62.62 54.53,61.11Q54.53,59.50 55.10,58.05Q55.66,56.60 56.71,55.54Q57.76,54.47 59.21,53.88Q60.66,53.28 62.41,53.28Q64.43,53.28 66.02,54.02Q67.60,54.75 68.68,56.16Q69.76,57.56 70.34,59.69Q70.92,61.82 70.92,64.51Q70.92,67.52 70.31,69.82Q69.70,72.11 68.53,73.67Q67.36,75.23 65.73,75.99Q64.10,76.75 62.04,76.75Q60.00,76.75 58.50,75.97Q56.99,75.20 56.21,74.05Q55.43,72.90 55.43,71.83Q55.43,71.17 55.91,70.66Q56.40,70.14 57.15,70.14Q57.84,70.14 58.39,70.52Q58.93,70.91 59.22,71.67Q59.56,72.61 60.36,73.19Q61.16,73.76 62.16,73.76Q63.06,73.76 63.85,73.30Q64.65,72.85 65.22,72.02Q66.35,70.34 66.56,66.10Z M66.20,61.30Q66.20,60.24 65.91,59.34Q65.62,58.44 65.10,57.78Q64.58,57.12 63.85,56.74Q63.12,56.37 62.26,56.37Q60.77,56.37 59.73,57.64Q58.70,58.92 58.70,61.02Q58.70,63.10 59.73,64.34Q60.77,65.58 62.35,65.58Q63.32,65.58 64.21,65.07Q65.09,64.56 65.65,63.59Q66.20,62.62 66.20,61.30Z" />
+</vector>

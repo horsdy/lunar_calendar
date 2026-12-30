@@ -74,44 +74,148 @@
         app:layout_constraintTop_toBottomOf="@id/layout_weekdays" />
 
     <!-- Day Detail Section -->
-    <LinearLayout
+    <ScrollView
         android:id="@+id/layout_detail"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:orientation="vertical"
-        android:padding="24dp"
         android:background="#F8F9FA"
-        android:gravity="center_horizontal"
+        android:fillViewport="true"
+        android:overScrollMode="ifContentScrolls"
         app:layout_constraintTop_toBottomOf="@id/vp_calendar"
         app:layout_constraintBottom_toBottomOf="parent">
 
-        <TextView
-            android:id="@+id/tv_detail_gregorian"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="24sp"
-            android:textStyle="bold"
-            android:textColor="@color/calendar_text_primary"
-            tools:text="2025年2月9日" />
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="16dp"
+            android:gravity="center_horizontal">
 
-        <TextView
-            android:id="@+id/tv_detail_lunar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textSize="18sp"
-            android:textColor="@color/calendar_lunar_text"
-            tools:text="农历 乙巳年 正月十二" />
+            <!-- 公历日期 + 距今天数 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
 
-        <TextView
-            android:id="@+id/tv_detail_delta"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:textSize="16sp"
-            android:textColor="@color/calendar_today_text"
-            tools:text="今天" />
+                <TextView
+                    android:id="@+id/tv_detail_gregorian"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/calendar_text_primary"
+                    tools:text="2026年12月30日" />
 
-    </LinearLayout>
+                <TextView
+                    android:id="@+id/tv_detail_delta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:textSize="14sp"
+                    android:textColor="@color/calendar_today_text"
+                    tools:text="今天" />
+            </LinearLayout>
+
+            <!-- 干支纪年-生肖 + 农历月日 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:id="@+id/tv_detail_ganzhi_zodiac"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/calendar_text_primary"
+                    tools:text="丙午年-属马" />
+
+                <TextView
+                    android:id="@+id/tv_detail_lunar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:textSize="16sp"
+                    android:textColor="@color/calendar_lunar_text"
+                    tools:text="农历 十一月廿二" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="12dp"
+                android:background="@color/almanac_divider" />
+
+            <!-- 农历宜（浅绿色） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="top">
+
+                <TextView
+                    android:id="@+id/tv_detail_yi_label"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_almanac_yi_badge"
+                    android:text="@string/almanac_yi"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/almanac_yi_label" />
+
+                <TextView
+                    android:id="@+id/tv_detail_yi_content"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:paddingTop="3dp"
+                    android:textSize="14sp"
+                    android:lineSpacingExtra="4dp"
+                    android:textColor="@color/almanac_yi_content"
+                    tools:text="嫁娶 祭祀 祈福 求嗣 出行" />
+            </LinearLayout>
+
+            <!-- 农历忌（深红色标题 + 灰色内容） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal"
+                android:gravity="top">
+
+                <TextView
+                    android:id="@+id/tv_detail_ji_label"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:gravity="center"
+                    android:background="@drawable/bg_almanac_ji_badge"
+                    android:text="@string/almanac_ji"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/almanac_ji_label" />
+
+                <TextView
+                    android:id="@+id/tv_detail_ji_content"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_marginStart="10dp"
+                    android:paddingTop="3dp"
+                    android:textSize="14sp"
+                    android:lineSpacingExtra="4dp"
+                    android:textColor="@color/almanac_ji_content"
+                    tools:text="开市 动土 破土 安葬" />
+            </LinearLayout>
+
+        </LinearLayout>
+    </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

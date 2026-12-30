@@ -1,7 +1,5 @@
 package com.houshidi.calendar;
 
-import android.appwidget.AppWidgetManager;
-import android.content.ComponentName;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -24,6 +22,7 @@ import com.houshidi.calendar.feature.main.CalendarPagerAdapter;
 import com.houshidi.calendar.feature.main.CalendarViewModel;
 import com.houshidi.calendar.feature.settings.SettingsActivity;
 import com.houshidi.calendar.feature.widget.CalendarWidgetProvider;
+import com.houshidi.calendar.feature.widget.DailyRefreshScheduler;
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
@@ -91,8 +90,8 @@ public class MainActivity extends AppCompatActivity {
         if (viewModel != null) {
             viewModel.loadStartFromMondayFromPrefs();
         }
-        refreshCalendarWidget();
-        DynamicLauncherIconManager.scheduleMidnightUpdate(this);
+        CalendarWidgetProvider.updateAllWidgets(this);
+        DailyRefreshScheduler.scheduleAll(this);
     }
 
     @Override
@@ -100,15 +99,6 @@ public class MainActivity extends AppCompatActivity {
         super.onStop();
         // 在应用退到后台时同步动态桌面图标，避免前台切换导致界面闪烁或重建
         DynamicLauncherIconManager.syncIconForToday(this);
-    }
-
-    /** 主界面可见时刷新小组件，保证在系统里修改日期后公历与农历能同步（广播可能被系统限制） */
-    private void refreshCalendarWidget() {
-        AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(this);
-        int[] ids = appWidgetManager.getAppWidgetIds(new ComponentName(this, CalendarWidgetProvider.class));
-        for (int id : ids) {
-            CalendarWidgetProvider.updateAppWidget(this, appWidgetManager, id);
-        }
     }
 
     private void initViewModel() {

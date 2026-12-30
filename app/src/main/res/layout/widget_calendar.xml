@@ -9,16 +9,18 @@
     android:orientation="vertical"
     android:padding="6dp">
 
-    <TextView
+    <!-- 使用 TextClock 由系统桌面进程原生渲染公历月/日与星期，即使 App 被杀进程或未打开也能在 00:00 自动更新 -->
+    <TextClock
         android:id="@+id/widget_tv_gregorian"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:format12Hour="M月d日 E"
+        android:format24Hour="M月d日 E"
         android:textColor="@color/white"
         android:textSize="20sp"
         android:textStyle="bold"
         android:maxLines="1"
-        android:ellipsize="end"
-        android:text="2月9日 周一" />
+        android:ellipsize="end" />
 
     <TextView
         android:id="@+id/widget_tv_lunar"

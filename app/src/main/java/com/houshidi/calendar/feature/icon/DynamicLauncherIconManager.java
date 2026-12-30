@@ -124,9 +124,16 @@ public final class DynamicLauncherIconManager {
         return next.getTimeInMillis();
     }
 
+    /** 计算距离下一次午夜刷新（次日 00:00:05）的毫秒延迟，最少保留 5 秒防止边界负值 */
+    public static long calculateDelayToNextMidnightMillis(Calendar now) {
+        long delay = calculateNextMidnightTriggerMillis(now) - now.getTimeInMillis();
+        return Math.max(5_000L, delay);
+    }
+
     /**
      * 安排次日 0 点后自动刷新桌面图标与小组件。
-     * 使用 setAndAllowWhileIdle（无需 SCHEDULE_EXACT_ALARM 特殊权限，兼容 Android 14/15）。
+     * 使用 RTC_WAKEUP + setAndAllowWhileIdle：在 Doze 休眠时也能唤醒并发送显式广播，
+     * 且无需 SCHEDULE_EXACT_ALARM 特殊权限，兼容 Android 14/15。
      */
     public static void scheduleMidnightUpdate(Context context) {
         Context appContext = context.getApplicationContext();
@@ -143,6 +150,6 @@ public final class DynamicLauncherIconManager {
         );
 
         long triggerAtMillis = calculateNextMidnightTriggerMillis(Calendar.getInstance());
-        alarmManager.setAndAllowWhileIdle(AlarmManager.RTC, triggerAtMillis, pi);
+        alarmManager.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAtMillis, pi);
     }
 }

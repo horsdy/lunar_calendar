@@ -49,4 +49,15 @@ public class DynamicLauncherIconManagerTest {
         assertEquals(0, next.get(Calendar.MINUTE));
         assertEquals(5, next.get(Calendar.SECOND));
     }
+
+    @Test
+    public void delayToNextMidnight_isAccurateAndPositive() {
+        Calendar cal = Calendar.getInstance();
+        cal.set(2026, Calendar.DECEMBER, 30, 23, 59, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+
+        long delayMs = DynamicLauncherIconManager.calculateDelayToNextMidnightMillis(cal);
+        // 23:59:00 -> 次日 00:00:05 = 65 秒 = 65000ms
+        assertEquals(65_000L, delayMs);
+    }
 }

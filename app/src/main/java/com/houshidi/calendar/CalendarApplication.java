@@ -1,19 +1,17 @@
 package com.houshidi.calendar;
 
 import android.app.Application;
-import android.appwidget.AppWidgetManager;
 import android.content.BroadcastReceiver;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.os.Build;
 
-import com.houshidi.calendar.feature.icon.DynamicLauncherIconManager;
-import com.houshidi.calendar.feature.widget.CalendarWidgetProvider;
+import com.houshidi.calendar.feature.widget.DailyRefreshScheduler;
 
 /**
- * 在进程内运行时注册系统日期/时间广播，确保在系统设置中修改日期时小组件与动态桌面图标能立即刷新（Android 15 根本方案）。
+ * 进程存活时通过运行时广播即时响应日期/时间/时区修改；
+ * 进程被杀或未启动时由 TextClock + AlarmManager(RTC_WAKEUP) + WorkManager(JobScheduler) 多重保障跨天刷新。
  */
 public class CalendarApplication extends Application {
 
@@ -23,7 +21,7 @@ public class CalendarApplication extends Application {
     public void onCreate() {
         super.onCreate();
         registerDateChangeReceiver();
-        DynamicLauncherIconManager.scheduleMidnightUpdate(this);
+        DailyRefreshScheduler.scheduleAll(this);
     }
 
     private void registerDateChangeReceiver() {
@@ -35,15 +33,8 @@ public class CalendarApplication extends Application {
         dateChangeReceiver = new BroadcastReceiver() {
             @Override
             public void onReceive(Context context, Intent intent) {
-                DynamicLauncherIconManager.syncIconForToday(context);
-                DynamicLauncherIconManager.scheduleMidnightUpdate(context);
-
-                AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);
-                int[] ids = appWidgetManager.getAppWidgetIds(
-                        new ComponentName(context, CalendarWidgetProvider.class));
-                for (int id : ids) {
-                    CalendarWidgetProvider.updateAppWidget(context, appWidgetManager, id);
-                }
+                DailyRefreshScheduler.refreshNow(context);
+                DailyRefreshScheduler.scheduleAll(context);
             }
         };
 

@@ -458,29 +458,27 @@
             android:theme="@style/Theme.Calendar.Settings"
             android:title="@string/settings_title" />
 
-        <!-- 动态图标午夜定时/开机/日期变更广播接收器 -->
+        <!-- 内部午夜显式闹钟广播接收器（仅接收本应用 AlarmManager 显式广播） -->
         <receiver
             android:name=".feature.icon.DynamicIconUpdateReceiver"
             android:exported="false">
             <intent-filter>
-                <action android:name="android.intent.action.BOOT_COMPLETED" />
-                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-                <action android:name="android.intent.action.DATE_CHANGED" />
-                <action android:name="android.intent.action.TIME_SET" />
-                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
                 <action android:name="com.houshidi.calendar.ACTION_UPDATE_DYNAMIC_ICON" />
             </intent-filter>
         </receiver>
 
-        <!-- Calendar Widget Provider：日期/时间变更由 Application 运行时注册 + 此处 manifest 双路接收 -->
+        <!-- Calendar Widget Provider：exported="true" 以确保 Android 14/15 系统与桌面可靠投递更新与恢复广播 -->
         <receiver
             android:name=".feature.widget.CalendarWidgetProvider"
-            android:exported="false"
+            android:exported="true"
             android:label="@string/app_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.appwidget.action.APPWIDGET_RESTORED" />
             </intent-filter>
             <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
                 <action android:name="android.intent.action.DATE_CHANGED" />
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />

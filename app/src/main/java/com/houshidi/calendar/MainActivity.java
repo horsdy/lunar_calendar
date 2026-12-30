@@ -16,7 +16,6 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.houshidi.calendar.domain.lunar.ChineseAlmanacHelper;
-import com.houshidi.calendar.feature.icon.DynamicLauncherIconManager;
 import com.houshidi.calendar.feature.main.CalendarDayModel;
 import com.houshidi.calendar.feature.main.CalendarPagerAdapter;
 import com.houshidi.calendar.feature.main.CalendarViewModel;
@@ -94,13 +93,6 @@ public class MainActivity extends AppCompatActivity {
         DailyRefreshScheduler.scheduleAll(this);
     }
 
-    @Override
-    protected void onStop() {
-        super.onStop();
-        // 在应用退到后台时同步动态桌面图标，避免前台切换导致界面闪烁或重建
-        DynamicLauncherIconManager.syncIconForToday(this);
-    }
-
     private void initViewModel() {
         viewModel = new ViewModelProvider(this).get(CalendarViewModel.class);
 
@@ -167,7 +159,6 @@ public class MainActivity extends AppCompatActivity {
         layoutDetail.scrollTo(0, 0);
 
         TextView tvGregorian = findViewById(R.id.tv_detail_gregorian);
-        TextView tvGanZhiZodiac = findViewById(R.id.tv_detail_ganzhi_zodiac);
         TextView tvLunar = findViewById(R.id.tv_detail_lunar);
         TextView tvDelta = findViewById(R.id.tv_detail_delta);
         TextView tvYiContent = findViewById(R.id.tv_detail_yi_content);
@@ -177,7 +168,6 @@ public class MainActivity extends AppCompatActivity {
         tvLunar.setText("农历 " + viewModel.formatLunarMonthDay(day.timeMillis));
 
         ChineseAlmanacHelper.AlmanacInfo almanac = viewModel.getAlmanacInfo(day.timeMillis);
-        tvGanZhiZodiac.setText(almanac.getGanZhiZodiacText());
         tvYiContent.setText(almanac.getYiText());
         tvJiContent.setText(almanac.getJiText());
 

@@ -53,12 +53,14 @@ public final class DailyRefreshScheduler {
                 midnightWork
         );
 
-        // 3. WorkManager 每小时周期兜底任务（KEEP 避免重复重置周期）
+        // 3. WorkManager 每小时周期兜底任务（设置 1 小时初始延迟，避免首次冷启动瞬间触发后台任务；KEEP 避免重复重置周期）
         PeriodicWorkRequest periodicWork = new PeriodicWorkRequest.Builder(
                 DailyWidgetRefreshWorker.class,
                 1,
                 TimeUnit.HOURS
-        ).build();
+        )
+                .setInitialDelay(1, TimeUnit.HOURS)
+                .build();
         workManager.enqueueUniquePeriodicWork(
                 UNIQUE_PERIODIC_WORK,
                 ExistingPeriodicWorkPolicy.KEEP,

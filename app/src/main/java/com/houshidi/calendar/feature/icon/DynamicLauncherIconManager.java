@@ -7,6 +7,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 
+import com.houshidi.calendar.CalendarApplication;
+
 import java.util.Calendar;
 
 /**
@@ -56,6 +58,12 @@ public final class DynamicLauncherIconManager {
     }
 
     public static boolean syncIconForDay(Context context, int dayOfMonth) {
+        // 应用处于前台时禁止切换 launcher alias，防止系统立即销毁正在显示的 Activity 导致闪退；
+        // 应用退到后台时 CalendarApplication 的生命周期回调会自动补做同步。
+        if (CalendarApplication.isAppInForeground()) {
+            return false;
+        }
+
         Context appContext = context.getApplicationContext();
         PackageManager pm = appContext.getPackageManager();
         String pkg = appContext.getPackageName();

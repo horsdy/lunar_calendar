@@ -103,9 +103,9 @@ public class SettingsActivity extends AppCompatActivity {
         TextView tvVersion = findViewById(R.id.tv_version_value);
         try {
             String versionName = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
-            tvVersion.setText(versionName != null ? versionName : "1.0");
+            tvVersion.setText(versionName != null ? versionName : "1.1");
         } catch (PackageManager.NameNotFoundException e) {
-            tvVersion.setText("1.0");
+            tvVersion.setText("1.1");
         }
 
         // 作者、联系方式

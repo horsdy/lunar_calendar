@@ -10,8 +10,8 @@ android {
         applicationId = "com.houshidi.calendar"
         minSdk = 34   // NF-002: 兼容 Android 14
         targetSdk = 35 // NF-001: 目标 Android 15
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

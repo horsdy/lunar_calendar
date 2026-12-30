@@ -55,7 +55,7 @@
                 android:layout_height="wrap_content"
                 android:textSize="14sp"
                 android:textColor="@color/calendar_text_secondary"
-                tools:text="1.0" />
+                tools:text="1.1" />
 
             <!-- 作者 -->
             <TextView

@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- W-004: 适配 2×2、2×1、4×2，至少一种尺寸可完整显示两行 -->
+<!-- 默认 4×1（宽4格、高1格），支持拖拽调整尺寸 -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:minWidth="110dp"
-    android:minHeight="110dp"
+    android:minWidth="250dp"
+    android:minHeight="40dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
     android:minResizeWidth="110dp"
     android:minResizeHeight="40dp"
     android:updatePeriodMillis="1800000"

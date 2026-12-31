@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- W-005: 背景 #539de6 透明度 0% -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <!-- W-005: 背景 #539de6 透明度 0%；999dp 圆角自动钳制为高度一半，形成左右大半圆胶囊风格 -->
     <solid android:color="#FF539de6" />
-    <corners android:radius="16dp" />
+    <corners android:radius="999dp" />
 </shape>

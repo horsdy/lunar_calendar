@@ -12,7 +12,6 @@ import android.widget.RemoteViews;
 import com.houshidi.calendar.MainActivity;
 import com.houshidi.calendar.R;
 import com.houshidi.calendar.domain.lunar.LunarCalendarHelper;
-import com.houshidi.calendar.feature.icon.DynamicLauncherIconManager;
 
 import java.util.Calendar;
 
@@ -25,13 +24,14 @@ public class CalendarWidgetProvider extends AppWidgetProvider {
         String action = intent.getAction();
         if (action == null) return;
 
-        // 系统日期/时间/时区变更、开机、覆盖安装或小组件恢复时立即刷新并重排午夜与周期任务
+        // 系统日期/时间/时区变更、午夜闹钟、开机、覆盖安装或小组件恢复时立即刷新并重排午夜与周期任务
         if (Intent.ACTION_DATE_CHANGED.equals(action)
                 || "android.intent.action.TIME_SET".equals(action)
                 || Intent.ACTION_TIMEZONE_CHANGED.equals(action)
                 || Intent.ACTION_BOOT_COMPLETED.equals(action)
                 || Intent.ACTION_MY_PACKAGE_REPLACED.equals(action)
-                || AppWidgetManager.ACTION_APPWIDGET_RESTORED.equals(action)) {
+                || AppWidgetManager.ACTION_APPWIDGET_RESTORED.equals(action)
+                || DailyRefreshScheduler.ACTION_WIDGET_MIDNIGHT_UPDATE.equals(action)) {
             DailyRefreshScheduler.refreshNow(context);
             DailyRefreshScheduler.scheduleAll(context);
         }
@@ -46,7 +46,6 @@ public class CalendarWidgetProvider extends AppWidgetProvider {
 
     @Override
     public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] appWidgetIds) {
-        DynamicLauncherIconManager.syncIconForToday(context);
         DailyRefreshScheduler.scheduleAll(context);
         for (int appWidgetId : appWidgetIds) {
             updateAppWidget(context, appWidgetManager, appWidgetId);

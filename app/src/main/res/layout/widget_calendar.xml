@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- W-004: 紧凑 padding 以适配 2×1，2×2/4×2 可完整显示两行 -->
+<!-- 4×1 左右半圆胶囊风格：水平留出充足内边距避免文字贴近左右圆弧 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -7,7 +7,8 @@
     android:background="@drawable/bg_widget"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="6dp">
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="4dp">
 
     <!-- 使用 TextClock 由系统桌面进程原生渲染公历月/日与星期，即使 App 被杀进程或未打开也能在 00:00 自动更新 -->
     <TextClock
@@ -17,7 +18,7 @@
         android:format12Hour="M月d日 E"
         android:format24Hour="M月d日 E"
         android:textColor="@color/white"
-        android:textSize="20sp"
+        android:textSize="18sp"
         android:textStyle="bold"
         android:maxLines="1"
         android:ellipsize="end" />
@@ -27,7 +28,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textColor="@color/white"
-        android:textSize="14sp"
+        android:textSize="13sp"
         android:maxLines="1"
         android:ellipsize="end"
         android:text="正月十二" />
